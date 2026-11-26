@@ -3,8 +3,8 @@
 # Contributor: kikadf <kikadf.01@gmail.com>
 
 pkgname=mir-git
-pkgver=2.30.0.r187.gac8dc03
-pkgrel=2
+pkgver=2.31.0.r184.gd8f3edb
+pkgrel=1
 pkgdesc="Canonical's display server"
 url="https://github.com/canonical/mir"
 arch=(x86_64 aarch64)
@@ -15,7 +15,7 @@ depends=(
     freetype2
     glib2
     glibc
-    glibmm
+    #glibmm
     gtest
     hicolor-icon-theme
     libdisplay-info

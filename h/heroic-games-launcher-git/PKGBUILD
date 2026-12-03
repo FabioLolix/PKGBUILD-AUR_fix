@@ -7,7 +7,7 @@ pkgdesc="Native GOG, Epic Games and Amazon games launcher for Linux"
 arch=(x86_64)
 url="https://heroicgameslauncher.com/"
 license=(GPL-3.0-only)
-_electron=electron
+_electron=electron44
 depends=(
     $_electron
     glibc

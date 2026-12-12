@@ -58,10 +58,5 @@ check() {
 package() {
   DESTDIR="${pkgdir}" cmake --install build
 
-  install -d "${pkgdir}"/usr/share/openloco
-  mv "${pkgdir}"/usr/bin/* "${pkgdir}"/usr/share/openloco
-  ln -s /usr/share/openloco/OpenLoco "${pkgdir}/usr/bin/openloco"
-  ln -s /usr/share/openloco/OpenLoco "${pkgdir}/usr/bin/OpenLoco"
-
   install -D "openloco/LICENSE" -t "${pkgdir}/usr/share/licenses/${pkgname}"
 }

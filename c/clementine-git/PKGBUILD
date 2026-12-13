@@ -10,7 +10,7 @@
 # Based on community/clementine PKGBUILD
 
 pkgname=clementine-git
-pkgver=1.4.3.r1.g321fc9c2d.3.g00d4c1b48
+pkgver=1.4.9.r004.dev.g56e657c4f.0.g56e657c4f
 pkgrel=1
 pkgdesc='A modern music player and library organizer'
 arch=(x86_64)

@@ -4,7 +4,7 @@
 # Contributor: Dany Martineau <dany.luc.martineau@gmail.com>
 
 pkgname=fox-devel
-pkgver=1.7.85
+pkgver=1.7.91
 pkgrel=1
 pkgdesc="Free Objects for X: GUI Toolkit for C++, development version."
 arch=(x86_64)
@@ -13,7 +13,7 @@ license=(LGPL 'custom')
 depends=(libsm libtiff libxcursor libxft libxi libxrandr)
 makedepends=(mesa glu)
 source=("http://www.fox-toolkit.org/ftp/fox-${pkgver}.tar.gz")
-sha512sums=('7a67d564c69ddac1a9dec62837943ec7aabd951c72715ac12300f728f0fad3365e39cdbf7fe1ab31e0ae8cf11381d62eaeb3edb64d1773d4cd2279db4fd280d8')
+sha512sums=('b457c6703825ac4c3bdd16fee694029b9bbe382c2161fc9699c6ce2d609774a5e24825e52ce3ffc8347959e6bd9fc31a4041cc1757fc20cec42c65ac12868ba9')
 
 build() {
   cd "fox-${pkgver}"

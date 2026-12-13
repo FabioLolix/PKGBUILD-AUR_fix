@@ -23,6 +23,7 @@ makedepends=(
     cmake
     git
     gtest
+    ninja
     )
 optdepends=(
     'libpipewire: audio output'
@@ -41,23 +42,22 @@ pkgver() {
 build() {
   local _flags=(
     -DFETCHCONTENT_QUIET=OFF
-    -DCMAKE_INSTALL_PREFIX=/usr
   )
 
-  cd "openloco"
-  cmake --preset posix -Wno-author "${_flags[@]}"
+  cmake -B build -S "openloco" -Wno-author --preset posix \
+    -DCMAKE_INSTALL_PREFIX=/usr \
+    "${_flags[@]}"
 
-  cmake --build --preset posix-release
+  cmake --build build --preset posix-release
 }
 
 check() {
-  cd "openloco"
-  ctest --test-dir build/posix --build-config Release --output-on-failure
+  ctest --test-dir build --output-on-failure --build-config Release
 }
 
 package() {
-  cd "openloco"
-  DESTDIR="${pkgdir}" cmake --install build/posix --config Release
-
+  DESTDIR="${pkgdir}" cmake --install build --config Release
   install -D "openloco/LICENSE" -t "${pkgdir}/usr/share/licenses/${pkgname}"
+
+  ln -s /usr/bin/OpenLoco "${pkgdir}/usr/bin/openloco"
 }

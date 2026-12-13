@@ -2,7 +2,7 @@
 # Contributor: carstene1ns - https://git.io/ctPKG
 
 pkgname=gtkhash-nemo-git
-pkgver=1.5.r35.ge85ab4d
+pkgver=1.5.r84.g4cf1b74
 pkgrel=1
 pkgdesc="Nemo filemanager plugin for computing message digests or checksums"
 arch=(x86_64 i686)

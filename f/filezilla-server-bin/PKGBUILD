@@ -2,7 +2,7 @@
 # Contributor: FraV1982 <consulenza.vangi@libero.it>
 
 pkgname=filezilla-server-bin
-pkgver=1.12.6
+pkgver=1.6.7
 pkgrel=1
 pkgdesc="A simple FTP, FTPS or SFTP server"
 arch=(x86_64)
@@ -15,7 +15,7 @@ conflicts=(filezilla-server)
 options=(!strip)
 #source_x86_64=(https://download.filezilla-project.org/server/FileZilla_Server_${pkgver}_x86_64-linux-gnu.deb)
 source=("https://sourceforge.net/projects/fabiololix-os-archive/files/src/FileZilla_Server_${pkgver}_x86_64-linux-gnu.deb")
-sha512sums=('8d5759d5a5bcfcc43c7361d7515b63a69caa32f9187a4205be9dbc78afb8d9dafc925b958e44291b8a85753ec10bbdde2d33db78560a4241f3e312f30d11100f')
+sha512sums=('36c784975b91b78d54771e1c1b805cc5e7e05269d7cd40fdc81563e76d45483f492ce9049c50ac56e70a2996965bed4ed16f9921ad1ff399540f9d30a017780a')
 
 package() {
   bsdtar -xf ${srcdir}/data.tar.xz -C ${pkgdir}/
@@ -24,6 +24,6 @@ package() {
   #mv ${pkgdir}/etc/systemd/system/filezilla-server.service ${pkgdir}/usr/lib/systemd/system/
   #rm -r ${pkgdir}/etc
 
-  rm -r ${pkgdir}/usr/share/doc
-  rm -r ${pkgdir}/usr/share/lintian
+  #rm -r ${pkgdir}/usr/share/doc
+  #rm -r ${pkgdir}/usr/share/lintian
 }

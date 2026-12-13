@@ -1,7 +1,7 @@
 # Maintainer: Fabio 'Lolix' Loli <fabio.loli@disroot.org> -> https://github.com/FabioLolix
 
 pkgname=sfl
-pkgver=1.9.2
+pkgver=2.0.0
 pkgrel=1
 pkgdesc="C++11 header-only library. Small and static vector. Small and static flat map/set. Compact vector. Segmented vector"
 arch=(any)
@@ -9,7 +9,7 @@ url="https://github.com/slavenf/sfl-library"
 license=(Zlib)
 makedepends=(git cmake)
 source=("git+https://github.com/slavenf/sfl-library.git#tag=${pkgver}")
-sha256sums=('04b3040ec6f05eb01d1d3649bf2928b67f30a98fd97e4e89f7e7374296d28913')
+sha256sums=('a4085a593d4352636896af14ef9ea09598e53c54da055d1bd977b7bdd9947362')
 
 build() {
   cmake -B build -S "sfl-library" -Wno-dev \

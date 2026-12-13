@@ -22,6 +22,7 @@ depends=(
     )
 makedepends=(
     cmake
+    ninja
     git
     gtest
     )
@@ -37,22 +38,23 @@ build() {
 
   local _flags=(
     -DFETCHCONTENT_QUIET=OFF
+    -DCMAKE_INSTALL_PREFIX=/usr
   )
 
-  cmake -G "Unix Makefiles" -B build -S "OpenLoco-${pkgver}" -Wno-author \
-    -DCMAKE_BUILD_TYPE=None \
-    -DCMAKE_INSTALL_PREFIX=/usr \
-    "${_flags[@]}"
+  cd "OpenLoco-${pkgver}"
+  cmake --preset posix -Wno-author "${_flags[@]}"
 
-  cmake --build build
+  cmake --build --preset posix-release
 }
 
 check() {
-  ctest --test-dir build --output-on-failure
+  cd "OpenLoco-${pkgver}"
+  ctest --test-dir build/posix --build-config Release --output-on-failure
 }
 
 package() {
-  DESTDIR="${pkgdir}" cmake --install build
+  cd "OpenLoco-${pkgver}"
+  DESTDIR="${pkgdir}" cmake --install build/posix --config Release
 
   install -D "OpenLoco-${pkgver}/LICENSE" -t "${pkgdir}/usr/share/licenses/${pkgname}"
 }

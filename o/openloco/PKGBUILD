@@ -56,5 +56,5 @@ package() {
   cd "OpenLoco-${pkgver}"
   DESTDIR="${pkgdir}" cmake --install build/posix --config Release
 
-  install -D "LICENSE" -t "${pkgdir}/usr/share/licenses/${pkgname}"
+  install -D "OpenLoco-${pkgver}/LICENSE" -t "${pkgdir}/usr/share/licenses/${pkgname}"
 }

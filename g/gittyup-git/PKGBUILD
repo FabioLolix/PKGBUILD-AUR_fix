@@ -5,21 +5,40 @@
 # Contributor: Whovian9369 <Whovian9369@gmail.com>
 
 pkgname=gittyup-git
-pkgver=2.0.0.r41.ge7a94d68
+pkgver=2.0.0.r231.g53d745b5
 pkgrel=1
 pkgdesc="Graphical Git client (GitAhead fork)"
 url="https://github.com/Murmele/Gittyup"
 arch=(x86_64)
 license=(MIT)
-depends=(qt6-base hunspell lua cmark pcre libssh2
-
-         # namcap implict depends
-         hicolor-icon-theme glibc libgcc libstdc++ zlib openssl libglvnd krb5
-)
-makedepends=(git cmake ninja qt6-tools qt6-translations) #libgit2 libgnome-keyring
-optdepends=('git-lfs: git-lfs support'
-            'libgnome-keyring: for GNOME Keyring for auth credentials'
-            'qt6-translations: translations')
+depends=(
+    qt6-base
+    qt6-5compat 
+    hunspell
+    lua
+    cmark
+    pcre
+    libssh2
+    hicolor-icon-theme
+    glibc
+    libgcc
+    libstdc++
+    zlib
+    openssl
+    krb5
+    )
+makedepends=(
+    git
+    cmake
+    ninja
+    qt6-tools
+    qt6-translations
+    )
+optdepends=(
+    'git-lfs: git-lfs support'
+    'libgnome-keyring: for GNOME Keyring for auth credentials'
+    'qt6-translations: translations'
+    )
 provides=(gittyup)
 conflicts=(gittyup)
 options=(!lto)
